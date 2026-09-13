@@ -41,6 +41,12 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
+      # Unit tests for the logic modules, gated at 85% lines/functions in
+      # vitest.config.ts. The .astro pages stay covered by the build, the schema
+      # gate and Lighthouse below; this covers everything they cannot reach.
+      - name: Unit tests
+        run: pnpm run test:unit
+
       # The publication threshold, re-proved on every PR. Asserts that the content
       # schemas still REJECT thin and unmeasured entries (and still accept complete
       # ones). See docs/seo/AGENTS.md R2/R3.

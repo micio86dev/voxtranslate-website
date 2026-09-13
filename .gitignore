@@ -6,6 +6,10 @@ dist/
 # astro
 .astro/
 
+# test coverage
+coverage/
+coverage-unit/
+
 # dependencies
 node_modules/
 
