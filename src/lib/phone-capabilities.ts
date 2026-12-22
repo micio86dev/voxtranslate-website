@@ -150,7 +150,7 @@ export function phoneFaq(): PhoneFaq[] {
     {
       question: 'How much does it cost?',
       answer:
-        'Calls are billed from your organisation’s existing credit balance — there is no second currency. The price per minute depends on the destination and the translation tier, and it is shown before you dial, together with your balance. Credits are held when the call starts and settled against the real duration when it ends; anything unused comes straight back.',
+        'Calls are billed from your organisation’s existing credit balance — there is no second currency. The price per minute depends on the destination and the translation tier, and it is shown before you dial, together with your balance. The telephone network is charged for every minute started and the translation by the second. Credits are held when the call starts and settled when it ends; anything unused comes straight back.',
     },
     {
       question: 'Is this GDPR compliant?',

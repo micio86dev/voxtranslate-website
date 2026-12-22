@@ -79,11 +79,13 @@ export const CATALOGUE_DATE: string = catalogue.fetchedAt;
  * Format a per-minute USD rate. Rates run to four decimals ($0.0045), so the usual
  * two-decimal currency format would render the cheapest tier as "$0.00".
  *
- * Floating-point rates arrive from the API as e.g. 0.06659999999999999; toFixed rounds
- * them back to the intended 0.0666.
+ * Floating-point rates arrive from the API as e.g. 0.06659999999999999; the noise
+ * is dropped, giving the intended 0.0666. A real fifth decimal rounds UP: a published price
+ * must not be lower than the one charged.
  */
 export function formatRate(rate: number): string {
-  return `$${rate.toFixed(4)}`;
+  const tenThousandths = Math.ceil(Math.round(rate * 1_000_000) / 100);
+  return `$${(tenThousandths / 10_000).toFixed(4)}`;
 }
 
 /** Cost of a call of `minutes` into `languages` target languages, e.g. "$0.27". */

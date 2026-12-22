@@ -62,6 +62,12 @@ describe('formatRate', () => {
     expect(formatRate(0.06659999999999999)).toBe('$0.0666');
   });
 
+  it('never publishes less than what is charged', () => {
+    expect(formatRate(0.10175)).toBe('$0.1018');
+    expect(formatRate(0.00275)).toBe('$0.0028');
+    expect(formatRate(0.06845)).toBe('$0.0685');
+  });
+
   it('pads a whole number to four decimals', () => {
     expect(formatRate(1)).toBe('$1.0000');
   });

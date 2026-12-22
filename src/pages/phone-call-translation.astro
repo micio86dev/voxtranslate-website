@@ -154,7 +154,7 @@ const phone = PHONE_PRICES;
     </p>
     <ul class="cost-parts">
       <li>
-        <strong>Real-time translation.</strong> Both directions, for the whole call.{
+        <strong>Real-time translation.</strong> Both directions, for the whole call, charged by the second.{
           phone && (
             <>
               {' '}
@@ -172,7 +172,8 @@ const phone = PHONE_PRICES;
         a single figure for it, because there isn't one. The dashboard quotes the exact rate for the destination
         you typed, before the call starts.{
           phone && <> Carrying the audio adds {formatRate(phone.line_per_minute)} per minute.</>
-        }
+        }{' '}
+        The network and the audio are charged for every minute started, as the carriers charge them.
       </li>
       <li>
         <strong>Optional services.</strong> Recording, transcription and AI summaries are off until an
@@ -182,9 +183,10 @@ const phone = PHONE_PRICES;
       </li>
     </ul>
     <p>
-      Credits are held when the call starts and settled against the real duration when it ends.
-      Anything unused comes back. Your administrators can cap the maximum destination rate, the
-      maximum call length, how many calls can run at once, and which countries are reachable at all.
+      Credits are held when the call starts and settled when it ends: started minutes for the
+      network, seconds for everything else, and the total rounded up to a whole cent. Anything
+      unused comes back. Your administrators can cap the maximum destination rate, the maximum call
+      length, how many calls can run at once, and which countries are reachable at all.
     </p>
 
     <h2>Questions</h2>
