@@ -57,6 +57,21 @@ export interface Engine {
 /** Cheapest tier first — the order the pricing page and the homepage both render. */
 export const ENGINES: Engine[] = catalogue.engines as Engine[];
 
+/**
+ * Phone prices, USD per minute OF CALL. Not derivable from `rate_per_minute`: a call is
+ * priced by its own rule on the server, always carries both directions, and some tiers do
+ * not work on a telephone at all.
+ */
+export interface PhonePrices {
+  tiers: { id: string; display_name: string; translation_per_minute: number }[];
+  line_per_minute: number;
+  recording_per_minute: number;
+}
+
+/** `null` until the snapshot carries them: show no figure rather than a derived one. */
+export const PHONE_PRICES: PhonePrices | null =
+  (catalogue as { phone?: PhonePrices | null }).phone ?? null;
+
 /** ISO date the committed catalogue was last refreshed from the API. */
 export const CATALOGUE_DATE: string = catalogue.fetchedAt;
 
@@ -64,11 +79,13 @@ export const CATALOGUE_DATE: string = catalogue.fetchedAt;
  * Format a per-minute USD rate. Rates run to four decimals ($0.0045), so the usual
  * two-decimal currency format would render the cheapest tier as "$0.00".
  *
- * Floating-point rates arrive from the API as e.g. 0.06659999999999999; toFixed rounds
- * them back to the intended 0.0666.
+ * Floating-point rates arrive from the API as e.g. 0.06659999999999999; the noise
+ * is dropped, giving the intended 0.0666. A real fifth decimal rounds UP: a published price
+ * must not be lower than the one charged.
  */
 export function formatRate(rate: number): string {
-  return `$${rate.toFixed(4)}`;
+  const tenThousandths = Math.ceil(Math.round(rate * 1_000_000) / 100);
+  return `$${(tenThousandths / 10_000).toFixed(4)}`;
 }
 
 /** Cost of a call of `minutes` into `languages` target languages, e.g. "$0.27". */

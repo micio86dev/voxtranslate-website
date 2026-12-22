@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-08-05",
+  "fetchedAt": "2026-12-22",
   "source": "https://api.voxtranslate.app/api/engines",
   "engines": [
     {
@@ -9,7 +9,7 @@
         "max_room_size": 4,
         "translated_audio": true
       },
-      "description": "Natural speech-to-speech translation by Qwen LiveTranslate \u2014 auto-detects the spoken language and returns a translated voice with matching subtitles.",
+      "description": "Natural speech-to-speech translation by Qwen LiveTranslate — auto-detects the spoken language and returns a translated voice with matching subtitles.",
       "display_name": "Standard",
       "id": "standard",
       "input_languages": [
@@ -84,7 +84,7 @@
         "max_room_size": 4,
         "translated_audio": false
       },
-      "description": "Real-time translation with Cartesia \u2014 natural Sonic voice and voice cloning so everyone is heard in their own voice, streamed straight to your browser.",
+      "description": "Real-time translation with Cartesia — natural Sonic voice and voice cloning so everyone is heard in their own voice, streamed straight to your browser.",
       "display_name": "Enhanced",
       "id": "cartesia",
       "input_languages": [
@@ -223,7 +223,7 @@
         "max_room_size": 4,
         "translated_audio": true
       },
-      "description": "Natural speech-to-speech translation by Google Gemini 3.5 Live \u2014 auto-detects 70+ spoken languages and returns a translated voice with matching subtitles.",
+      "description": "Natural speech-to-speech translation by Google Gemini 3.5 Live — auto-detects 70+ spoken languages and returns a translated voice with matching subtitles.",
       "display_name": "Premium",
       "id": "gemini_live_translate",
       "input_languages": [
@@ -401,5 +401,21 @@
       "rate_per_minute": 0.06845,
       "tier": "premium"
     }
-  ]
+  ],
+  "phone": {
+    "line_per_minute": 0.007563,
+    "recording_per_minute": 0.00275,
+    "tiers": [
+      {
+        "display_name": "Standard",
+        "id": "standard",
+        "translation_per_minute": 0.0099
+      },
+      {
+        "display_name": "Premium",
+        "id": "gemini_live_translate",
+        "translation_per_minute": 0.10175
+      }
+    ]
+  }
 }

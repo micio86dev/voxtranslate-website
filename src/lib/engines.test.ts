@@ -6,6 +6,7 @@ import {
   formatCallCost,
   formatRate,
   freeMinutes,
+  PHONE_PRICES,
 } from './engines';
 
 describe('the committed catalogue', () => {
@@ -61,6 +62,12 @@ describe('formatRate', () => {
     expect(formatRate(0.06659999999999999)).toBe('$0.0666');
   });
 
+  it('never publishes less than what is charged', () => {
+    expect(formatRate(0.10175)).toBe('$0.1018');
+    expect(formatRate(0.00275)).toBe('$0.0028');
+    expect(formatRate(0.06845)).toBe('$0.0685');
+  });
+
   it('pads a whole number to four decimals', () => {
     expect(formatRate(1)).toBe('$1.0000');
   });
@@ -104,5 +111,18 @@ describe('freeMinutes', () => {
   it('gives the cheapest tier a meaningful amount of free time', () => {
     const cheapest = ENGINES[0]!;
     expect(freeMinutes(cheapest.rate_per_minute)).toBeGreaterThan(0);
+  });
+});
+
+describe('PHONE_PRICES', () => {
+  it('is absent or complete, and never lists a browser-only tier', () => {
+    if (PHONE_PRICES === null) return;
+    expect(PHONE_PRICES.tiers.length).toBeGreaterThan(0);
+    for (const tier of PHONE_PRICES.tiers) {
+      expect(tier.id).not.toBe('cartesia');
+      expect(tier.translation_per_minute).toBeGreaterThan(0);
+    }
+    expect(PHONE_PRICES.line_per_minute).toBeGreaterThanOrEqual(0);
+    expect(PHONE_PRICES.recording_per_minute).toBeGreaterThanOrEqual(0);
   });
 });

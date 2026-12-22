@@ -53,6 +53,9 @@ const next = {
   fetchedAt: new Date().toISOString().slice(0, 10),
   source: `${API}/api/engines`,
   engines,
+  // What a phone call costs before the destination is added. Absent on a server that does not
+  // publish it: the phone page then shows no figure rather than an old one.
+  ...(body.phone ? { phone: body.phone } : {}),
 };
 const after = `${JSON.stringify(next, null, 2)}\n`;
 
