@@ -26,7 +26,7 @@ const c = PHONE_CAPABILITIES;
 
 const title = 'Real-time translated phone calls';
 const description =
-  'Call any telephone number and have both sides translated as you speak. The person you ' +
+  'Call a mobile or a landline and have both sides translated as you speak. The person you ' +
   'call needs no account, no app and no internet — just their phone.';
 
 const useCases = [
@@ -74,9 +74,9 @@ const phone = PHONE_PRICES;
     <h1>{title}</h1>
 
     <p class="lede">
-      You speak Italian. Their phone rings in Shenzhen and they hear Mandarin. They answer in
-      Mandarin and you hear Italian. It is an ordinary telephone call on their side — no account, no
-      app, no browser, no internet.
+      You speak Italian. Their phone rings in Tokyo and they hear Japanese. They answer in Japanese
+      and you hear Italian. It is an ordinary telephone call on their side — no account, no app, no
+      browser, no internet.
     </p>
 
     <h2>How it works</h2>
@@ -125,9 +125,9 @@ const phone = PHONE_PRICES;
     <h2>The person you call is told</h2>
     <p>
       If a call is being recorded or transcribed, the other person hears a short spoken announcement
-      saying so — in the language they are hearing — <em>before</em> anything is kept. Your organisation
-      chooses whether they are simply told, or asked to press a key to agree, and what happens if they
-      decline.
+      saying so <em>before</em> anything is kept. It is spoken in the language they are hearing where
+      our carrier has a voice for it, and in English otherwise. Your organisation chooses whether they
+      are simply told, or asked to press a key to agree, and what happens if they decline.
     </p>
     <p>
       This is not a setting you can switch off while recording is on. A recording nobody was told
@@ -168,7 +168,7 @@ const phone = PHONE_PRICES;
       </li>
       <li>
         <strong>The telephone network.</strong> This is the part that varies, and it varies by where you
-        are calling: a landline in Milan and a mobile in Shenzhen are not the same number. We do not publish
+        are calling: a landline in Milan and a mobile in Tokyo are not the same number. We do not publish
         a single figure for it, because there isn't one. The dashboard quotes the exact rate for the destination
         you typed, before the call starts.{
           phone && <> Carrying the audio adds {formatRate(phone.line_per_minute)} per minute.</>
