@@ -117,6 +117,12 @@ describe('phoneFaq', () => {
     }
   });
 
+  it('names only the tiers a telephone can use', () => {
+    const tiers = faq.find((e) => e.question.includes('tiers'))!;
+    expect(tiers.answer).toMatch(/^Standard and Premium\./);
+    expect(tiers.answer).toContain('Enhanced works in meetings only');
+  });
+
   it('is rebuilt on each call, so a caller cannot mutate the shared answer', () => {
     const first = phoneFaq();
     first[0]!.answer = 'tampered';

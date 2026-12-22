@@ -164,7 +164,7 @@ export function phoneFaq(): PhoneFaq[] {
     {
       question: 'Which translation tiers can I use?',
       answer:
-        'The same tiers as your meetings. The tier decides which languages are available, which models do the speech and the translation, the latency you can expect and the price per minute.',
+        'Standard and Premium. Enhanced works in meetings only, because it runs in the browser and a telephone has none. The tier decides which languages are available, which models do the speech and the translation, the latency you can expect and the price per minute.',
     },
   ];
 }
