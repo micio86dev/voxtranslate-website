@@ -82,11 +82,11 @@ export const PHONE_CAPABILITIES = {
    */
   euOnlyProcessing: {
     available: false,
-    note: 'Telephony, call media, recordings and stored data are handled in the EU. The AI translation itself currently runs with providers outside the EU, so we do not claim EU-only processing. We publish exactly which step goes where.',
+    note: 'Telephony, call media, transcripts and call records are handled in the EU. Recordings are kept by our telephone carrier, and we have not confirmed which country it stores them in. The AI translation itself currently runs with providers outside the EU, so we do not claim EU-only processing.',
   },
   euInfrastructure: {
     available: true,
-    note: 'Calls are carried and anchored in Frankfurt, and transcripts, recordings and call records are stored in the EU.',
+    note: 'Calls are carried and anchored in Frankfurt, and transcripts and call records are stored in the EU.',
   },
 } satisfies Record<string, PhoneCapability>;
 
@@ -137,7 +137,7 @@ export function phoneFaq(): PhoneFaq[] {
     {
       question: 'Does VoxTranslate tell the other person what is happening?',
       answer:
-        'Yes, and this is not optional when anything is being kept. Before a call is recorded or transcribed, we play a short spoken announcement in the language that person is hearing, saying what is being done. Depending on your organisation’s policy they may also be asked to press a key to agree; if they decline, the call can continue without recording, or end — you choose which.',
+        'Yes, and this is not optional when anything is being kept. Before a call is recorded or transcribed, we play a short spoken announcement saying what is being done. It is in the language that person is hearing when our carrier has a voice for it, and in English otherwise. Depending on your organisation’s policy they may also be asked to press a key to agree; if they decline, the call can continue without recording, or end — you choose which.',
     },
     {
       question: 'Can I use my own number as the caller ID?',
@@ -159,7 +159,7 @@ export function phoneFaq(): PhoneFaq[] {
     {
       question: 'What happens to recordings?',
       answer:
-        'They are stored in the EU, kept for the retention period your organisation sets, and can be deleted at any time. Deleting one removes it from storage and from the search index, not just from the list.',
+        'They are kept by our telephone carrier, Telnyx, for the retention period your organisation sets, and can be deleted at any time. We have not confirmed which country the files are stored in, so we do not claim it is in the EU. Deleting one removes it from storage and from the search index, not just from the list.',
     },
     {
       question: 'Which translation tiers can I use?',
